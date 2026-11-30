@@ -1,3 +1,5 @@
+using WebApplication1.MiddleWares;
+
 namespace WebApplication1
 {
     public class Program
@@ -24,6 +26,8 @@ namespace WebApplication1
                 await next.Invoke(context);
                 Console.WriteLine("Hello From Behind");
             });
+
+            app.UseMiddleware<MyMiddleWare>();
 
             app.Map("/test", app =>
             {
