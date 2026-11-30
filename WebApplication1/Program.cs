@@ -15,9 +15,23 @@ namespace WebApplication1
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
+
+            app.Use(async (context, next) =>
+            {
+                Console.WriteLine("Hello From Start");
+                await next.Invoke(context);
+                Console.WriteLine("Hello From Behind");
+            });
+
+            app.Map("/test", app =>
+            {
+                app.Run(async context =>
+                {
+                    await context.Response.WriteAsync("Hello From test");
+                });
+            });
 
             app.UseHttpsRedirection();
             app.UseRouting();
